@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { cuisines, dishes } from "@/data/cuisines";
 import Deck from "./Deck";
+
+const selectionKey = "selected-cuisines";
 
 function DeckSlider({ selected, toggle }: {
   selected: string[];
@@ -81,15 +83,36 @@ function DeckSlider({ selected, toggle }: {
 
 export default function DeckPicker() {
   const [selected, setSelected] = useState(["Thai"]);
+
+  useLayoutEffect(() => {
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem(selectionKey) ?? "null");
+      if (!Array.isArray(saved)) return;
+      const available = cuisines
+        .filter(({ tag, cards }) => cards.length && saved.includes(tag))
+        .map(({ tag }) => tag);
+      if (available.length) setSelected(available);
+    } catch {
+      // Keep the default if storage is unavailable or the saved value is malformed.
+    }
+  }, []);
+
   const ids = useMemo(() => dishes.flatMap((dish, id) =>
     selected.includes(dish.tag) ? [id] : []
   ), [selected]);
 
   function toggle(tag: string) {
-    setSelected(current => {
-      if (!current.includes(tag)) return [...current, tag];
-      return current.length > 1 ? current.filter(item => item !== tag) : current;
-    });
+    const next = selected.includes(tag)
+      ? selected.filter(item => item !== tag)
+      : [...selected, tag];
+    if (!next.length) return;
+
+    setSelected(next);
+    try {
+      localStorage.setItem(selectionKey, JSON.stringify(next));
+    } catch {
+      // Selection still works in memory when the browser blocks storage.
+    }
   }
 
   return (
