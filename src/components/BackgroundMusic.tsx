@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { readSetting, saveSetting } from "@/lib/storage";
 
 export default function BackgroundMusic() {
   const player = useRef<HTMLAudioElement>(null);
@@ -16,7 +17,7 @@ export default function BackgroundMusic() {
     function playClick(event: MouseEvent) {
       if (!(event.target instanceof Element)) return;
       const control = event.target.closest("button:enabled, a[href]");
-      if (!control || control === button.current || localStorage.getItem("music-off") === "true") return;
+      if (!control || control === button.current || readSetting("music-off") === "true") return;
       sound.currentTime = 0;
       void sound.play().catch(() => {});
     }
@@ -28,7 +29,7 @@ export default function BackgroundMusic() {
   useEffect(() => {
     const audio = player.current!;
     audio.volume = 0.25;
-    if (localStorage.getItem("music-off") === "true") return;
+    if (readSetting("music-off") === "true") return;
 
     function start(event: MouseEvent) {
       window.removeEventListener("click", start, true);
@@ -44,11 +45,11 @@ export default function BackgroundMusic() {
     const audio = player.current!;
     if (audio.paused) {
       void audio.play().catch(() => setFailed(true));
-      localStorage.removeItem("music-off");
+      saveSetting("music-off", null);
     } else {
       audio.pause();
       clickSound.current?.pause();
-      localStorage.setItem("music-off", "true");
+      saveSetting("music-off", "true");
     }
   }
 

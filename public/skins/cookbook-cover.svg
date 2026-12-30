@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" fill="none">
+  <defs>
+    <g id="flower" fill="#d6a356">
+      <path id="petal" d="M0-18C0-14 9-10 0-4C-9-10 0-14 0-18Z"/>
+      <use href="#petal" transform="rotate(90)"/>
+      <use href="#petal" transform="rotate(180)"/>
+      <use href="#petal" transform="rotate(270)"/>
+      <circle r="2.7"/>
+    </g>
+    <pattern id="cloth" width="60" height="80" patternUnits="userSpaceOnUse">
+      <rect width="60" height="80" fill="#792c23"/>
+      <path d="M0 40L30 0L60 40L30 80ZM0 40Q22 31 30 0Q38 31 60 40Q38 49 30 80Q22 49 0 40Z" stroke="#ba7041"/>
+      <use href="#flower" x="30" y="40"/>
+      <path d="M0 13Q4 27 11 32Q4 29 0 35M60 13Q56 27 49 32Q56 29 60 35M0 67Q4 53 11 48Q4 51 0 45M60 67Q56 53 49 48Q56 51 60 45" fill="#a95032"/>
+    </pattern>
+  </defs>
+  <rect x="5" y="5" width="350" height="470" rx="4" fill="url(#cloth)" stroke="#532316" stroke-width="4"/>
+  <rect x="14" y="15" width="331" height="450" stroke="#792c23" stroke-width="12"/>
+  <rect x="12" y="13" width="336" height="454" stroke="#e2ac5b" stroke-width="2"/>
+  <rect x="17" y="18" width="326" height="444" stroke="#e2ac5b"/>
+  <path d="M180 147Q195 198 251 240Q195 282 180 333Q165 282 109 240Q165 198 180 147Z" stroke="#d6a356" stroke-width="3" fill="#68221a"/>
+  <use href="#flower" transform="translate(180 240) scale(3.1)"/>
+  <path d="M7 6H25V473H7Z" fill="#421b12" opacity=".55"/>
+</svg>
