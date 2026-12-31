@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "./calico.css";
+@import "./diner-ticket.css";
+@import "./cookbook.css";
 
 :root {
   --ink: #241e19;
@@ -9,8 +12,6 @@
   --nav: 86px;
   --boil-duration: 1.5s;
 }
-[data-skin="Mint"] { --tint: #dff6e6; --back: #83c9ad; }
-[data-skin="Berry"] { --tint: #ffe5ed; --back: #e19cb8; }
 body {
   color: var(--ink);
   background: #fbf7ed;
@@ -42,6 +43,24 @@ button { cursor: pointer; }
 .brand svg { width: 50px; }
 .brand span, nav a { padding-top: 5px; }
 nav a { position: relative; }
+.nav-favorites {
+  justify-content: center;
+  width: 32px;
+  height: 36px;
+}
+.nav-favorites span {
+  position: absolute;
+  top: -3px;
+  right: -6px;
+  min-width: 17px;
+  padding: 2px 4px 0;
+  border-radius: 16px;
+  background: var(--ink);
+  color: white;
+  text-align: center;
+  font: bold 11px/15px Arial, sans-serif;
+  pointer-events: none;
+}
 nav a:hover, nav [aria-current] { color: var(--red); }
 nav [aria-current]::after {
   content: "";
@@ -191,6 +210,10 @@ nav [aria-current]::after {
 @keyframes deal {
   from { translate: 4% -3%; rotate: 7deg; scale: .94; }
 }
+.stack .card::after, .stack .skin-back {
+  opacity: 0;
+  transition: opacity .25s, background-color .3s;
+}
 .stack .card::after {
   content: "";
   position: absolute;
@@ -199,23 +222,43 @@ nav [aria-current]::after {
   background: repeating-linear-gradient(45deg, transparent 0 8px, #40200025 8px 10px), var(--back);
   border: 3px solid var(--ink);
   border-radius: inherit;
-  opacity: 0;
-  transition: opacity .25s, background-color .3s;
 }
-.stack [data-depth="1"]::after { opacity: var(--rest); }
+.stack [data-depth="1"]::after, [data-depth="1"] .skin-back { opacity: var(--rest); }
+.stack [data-depth="2"]::after, [data-depth="2"] .skin-back { opacity: 1; }
 .stack [data-depth="2"]::after {
-  opacity: 1;
   background-color: color-mix(in srgb, var(--back) calc(100% * var(--pull)), var(--red));
 }
 .stack [data-depth="2"] .food,
 [data-motion="idle"] [data-depth="1"] .food { visibility: hidden; }
 [data-motion="drag"] .stack .card,
+[data-motion="drag"] .stack .skin-back,
 [data-motion="drag"] .stack .card::after { transition: none; }
 [data-motion="drag"] .stack [data-depth="0"],
 [data-motion="accept"] .stack [data-depth="0"] {
   cursor: grabbing;
   box-shadow: 2px 4px var(--ink), 0 20px 30px #31190730;
 }
+/* Die-cut skins share the drag surface, but their SVGs define both edges and shadows. */
+.card.frame:has(> .skin-back) {
+  overflow: visible;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(1px 3px 0 var(--edge)) drop-shadow(0 5px 5px #62230d26);
+}
+:is([data-motion="drag"], [data-motion="accept"]) [data-depth="0"]:has(> .skin-back) {
+  filter: drop-shadow(1px 4px 0 var(--edge)) drop-shadow(0 14px 12px #62230d33);
+}
+.stack .card:has(> .skin-back)::after { content: none; }
+.skin-paper, .skin-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.skin-back { display: none; }
+.stack .skin-back { display: block; }
 .stamp {
   position: absolute;
   top: 12%;
@@ -292,8 +335,55 @@ nav [aria-current]::after {
 .mark { width: 68px; }
 .arrow { width: 97px; }
 .no .arrow { transform: scaleX(-1); }
-.shuffle {
+.deck-tools {
   grid-area: 2 / 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+}
+.undo, .favorite-toggle {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid var(--ink);
+  border-radius: 48% 52% 50% 46%;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 1px 2px var(--ink);
+  transition: scale .16s, background-color .16s;
+}
+.undo:enabled:hover, .favorite-toggle:enabled:hover { scale: 1.08; background: #fff1bd; }
+.undo:enabled:active, .favorite-toggle:enabled:active { scale: .94; }
+.undo:disabled { opacity: .36; cursor: default; box-shadow: none; }
+.favorite-toggle[aria-pressed="true"] { background: #fff1bd; }
+.index-card .favorite-toggle {
+  position: absolute;
+  top: 3%;
+  right: 4%;
+  width: 40px;
+  height: 40px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .favorite-toggle[aria-pressed="true"] .favorite-star {
+    animation: star-pop .32s ease-out;
+  }
+}
+@keyframes star-pop {
+  40% { transform: scale(1.3) rotate(-15deg); }
+}
+.empty-favorites {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-top: 8svh;
+}
+.empty-favorites .favorite-star { width: 70px; height: 70px; rotate: -12deg; margin-bottom: 12px; }
+.empty-favorites p { font: 500 16px/1.65 Mali, sans-serif; }
+.empty-favorites a { margin-top: 14px; padding: 10px 24px; background: var(--ink); color: var(--paper); border-radius: 40px; }
+.shuffle {
+  white-space: nowrap;
   background: var(--ink);
   color: var(--paper);
   padding: 11px 26px;
@@ -346,13 +436,15 @@ html:not(.ink-paused) {
   50% { filter: url("#ink-2"); }
   75% { filter: url("#ink-3"); }
 }
-@media (max-width: 740px) {
-  :root { --nav: 68px; }
+@media (max-width: 920px) {
   .navbar { padding-inline: 4vw; font-size: 16px; }
   .brand { font-size: 21px; gap: 4px; }
   .brand svg { width: 32px; }
+}
+@media (max-width: 740px) {
+  :root { --nav: 68px; }
   .tabletop {
-    width: min(92vw, 420px);
+    width: min(96vw, 420px);
     grid-template-columns: 1fr auto 1fr;
     gap: 44px 0;
   }
@@ -360,16 +452,27 @@ html:not(.ink-paused) {
   .choice { grid-row: 2; font-size: 15px; gap: 2px; rotate: 0deg; }
   .mark { width: 42px; }
   .arrow { display: none; }
+  .deck-tools { gap: 8px; }
+  .deck-tools :is(.undo, .favorite-toggle) { width: 42px; height: 42px; }
   .shuffle { padding: 10px 16px; font-size: 16px; }
 }
-@media (max-width: 452px) {
+@media (max-width: 570px) {
   .navbar nav { gap: 7px; }
-  .brand svg { display: none; }
+  .brand svg, .brand small { display: none; }
+  .nav-favorites { margin-right: 5px; }
+  .shuffle { padding-inline: 10px; gap: 5px; }
 }
-@media (max-width: 390px) {
+@media (max-width: 450px) {
   .navbar { padding-inline: 2vw; font-size: 14px; }
   .brand { font-size: 18px; }
   .navbar nav { gap: 6px; }
+  .deck-tools { gap: 6px; }
+  .shuffle svg { display: none; }
+  .choice { font-size: 14px; }
+}
+@media (max-width: 390px) {
+  .brand svg { display: block; }
+  .brand > span { display: none; }
 }
 @media (max-width: 340px) {
   .navbar nav { gap: 4px; }
@@ -379,7 +482,7 @@ html:not(.ink-paused) {
 .brush-cursor { display: none; }
 @media (any-pointer: fine) and (forced-colors: none) {
   @supports selector(body:has(button:hover)) {
-    .brush-cursor:not([hidden]) {
+    body:not(:has(dialog[open])) .brush-cursor:not([hidden]) {
       display: block;
       position: fixed;
       inset: 0 auto auto 0;
@@ -387,8 +490,8 @@ html:not(.ink-paused) {
       pointer-events: none;
       will-change: transform;
     }
-    body:has(.brush-cursor:not([hidden])),
-    body:has(.brush-cursor:not([hidden])) :is(a, button, .stack .card) {
+    body:has(.brush-cursor:not([hidden])):not(:has(dialog[open])),
+    body:has(.brush-cursor:not([hidden])):not(:has(dialog[open])) :is(a, button, .stack .card) {
       cursor: none !important;
     }
     .brush-cursor svg {

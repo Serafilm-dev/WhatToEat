@@ -1,0 +1,99 @@
+[data-skin="Diner Ticket"] {
+  --stock: #fff3d6;
+  --print: #ae3021;
+  --tint: var(--stock);
+  --edge: #692519;
+}
+[data-skin="Diner Ticket"] .card { color: var(--print); }
+.food.ticket {
+  grid-template-rows: 14% 44% 25.333% 16.667%;
+  text-align: center;
+}
+.ticket-brand, .ticket-art, .ticket-copy, .ticket-stub { position: relative; }
+.ticket-brand {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  margin: 5cqw 10cqw 0;
+  font: italic 900 8.5cqw/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.45cqw;
+  -webkit-text-stroke: .2cqw;
+}
+.ticket-brand::before, .ticket-brand::after {
+  content: "";
+  flex: 1;
+  height: 3cqw;
+  border-block: .5cqw solid;
+  background: linear-gradient(currentColor 0 0) center / 100% .5cqw no-repeat;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%);
+}
+.ticket-brand::after { transform: scaleX(-1); }
+.ticket-art::before {
+  content: "";
+  position: absolute;
+  inset: 3% 9%;
+  border-radius: 50%;
+  background: radial-gradient(#d46929 24%, transparent 28%) 0 0 / 1.25cqw 1.25cqw, #ffda83;
+  transform: rotate(-7deg);
+}
+.ticket-art .dish { width: 70%; left: 15%; }
+.ticket-copy {
+  display: grid;
+  align-content: center;
+  padding: 0 6% 3%;
+  gap: 1cqw;
+}
+.ticket-copy h2 {
+  font: 700 7.4cqw/1.35 Mali, sans-serif;
+  letter-spacing: -.3cqw;
+}
+.ticket-copy p {
+  color: #4b251a;
+  font: 500 4.35cqw/1.5 Mali, sans-serif;
+  white-space: pre-line;
+}
+.ticket-stub {
+  display: flex;
+  align-items: center;
+  padding: 1% 10% 0;
+  gap: 4cqw;
+  color: var(--stock);
+}
+.ticket-stub .tag {
+  padding: 0;
+  border: none;
+  background: none;
+  font: 700 4.1cqw/1 Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12cqw;
+  gap: 1.6cqw;
+}
+.ticket-stub .tag :is(i, svg) {
+  margin: 0;
+  outline: .35cqw solid var(--stock);
+}
+.ticket-bars {
+  flex: 1;
+  height: 7cqw;
+  background: repeating-linear-gradient(to right,
+    currentColor 0 .5cqw, transparent .5cqw 1cqw,
+    currentColor 1cqw 2cqw, transparent 2cqw 2.6cqw,
+    currentColor 2.6cqw 3cqw, transparent 3cqw 4.2cqw,
+    currentColor 4.2cqw 4.8cqw, transparent 4.8cqw 5.2cqw);
+}
+.ticket-number {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5cqw;
+  font: bold 7.8cqw/1 "Courier New", monospace;
+}
+.ticket-number small { font-size: 4.5cqw; }
+[data-skin="Diner Ticket"] .picked {
+  top: 43%;
+  background: var(--print);
+  color: var(--stock);
+  font-size: 5cqw;
+  border: 2px solid;
+  border-radius: 0;
+  box-shadow: 0 0 0 3px var(--print);
+}

@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import FoodCard from "./FoodCard";
+import { FavoriteButton } from "./Favorites";
 import { dishes } from "@/data/cuisines";
+import { shuffle } from "@/lib/shuffle";
 import { useSkin } from "./Skin";
 
 function Choice({ yes, choose }: { yes: boolean; choose: () => void }) {
@@ -22,16 +24,7 @@ function Choice({ yes, choose }: { yes: boolean; choose: () => void }) {
   );
 }
 
-function shuffle(pool: number[]) {
-  const order = [...pool];
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
-  }
-  return order;
-}
-
-type Motion = "idle" | "drag" | "skip" | "accept" | "return";
+type Motion = "idle" | "drag" | "skip" | "accept" | "return" | "undo";
 
 export default function Deck({ ids }: { ids: number[] }) {
   // Mixed decks only mount after a selection. Shuffle before showing the first card.
@@ -44,7 +37,8 @@ export default function Deck({ ids }: { ids: number[] }) {
   const offset = useRef(0);
   const frame = useRef<number | null>(null);
   const drag = useRef<{ x: number; time: number; pointer: number } | null>(null);
-  const last = useRef(0);
+  const [history, setHistory] = useState<{ id: number; picked: boolean }[]>([]);
+  const previous = history.at(-1);
   const [skin] = useSkin();
   const empty = queue.length === 0;
   const finished = empty || (picked && queue.length === 1);
@@ -56,6 +50,19 @@ export default function Deck({ ids }: { ids: number[] }) {
       if (frame.current !== null) cancelAnimationFrame(frame.current);
     };
   }, [ids, mixed]);
+
+  useLayoutEffect(() => {
+    if (motion !== "undo" || !front.current) return;
+    const animation = front.current.animate([
+      { transform: "translate(-110%, 8%) rotate(-18deg)" },
+      { transform: "translate(0, 0) rotate(0deg)" },
+    ], {
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 290,
+      easing: "cubic-bezier(.2,.85,.3,1.12)",
+    });
+    animation.onfinish = () => setMotion("idle");
+    return () => animation.cancel();
+  }, [motion]);
 
   // Pointer events can arrive faster than the display refreshes.
   function moveDrag(event: PointerEvent<HTMLDivElement>) {
@@ -77,11 +84,25 @@ export default function Deck({ ids }: { ids: number[] }) {
 
   function restart() {
     const order = shuffle(ids);
-    if (order.length > 1 && order[0] === (queue[0] ?? last.current)) {
+    if (order.length > 1 && order[0] === (queue[0] ?? previous?.id)) {
       [order[0], order[1]] = [order[1], order[0]];
     }
     setPicked(false);
+    setHistory([]);
     setQueue(order);
+  }
+
+  function undo() {
+    if (motion !== "idle") return;
+    // Accept leaves the card on top. Undo that decision before restoring skips.
+    if (picked) {
+      setPicked(false);
+    } else if (previous) {
+      setHistory(history.slice(0, -1));
+      setQueue([previous.id, ...queue]);
+      setPicked(previous.picked);
+      setMotion("undo");
+    }
   }
 
   function release(action: "skip" | "accept" | "return") {
@@ -119,7 +140,7 @@ export default function Deck({ ids }: { ids: number[] }) {
     stack.current?.style.removeProperty("--pull");
     animation.onfinish = () => {
       if (action === "skip") {
-        last.current = queue[0];
+        setHistory([...history, { id: queue[0], picked }]);
         setQueue(queue.slice(1));
         setPicked(false);
       }
@@ -169,7 +190,7 @@ export default function Deck({ ids }: { ids: number[] }) {
                 if (drag.current?.pointer === event.pointerId) release("return");
               }}
             >
-              <FoodCard id={id} />
+              <FoodCard id={id} skin={skin} />
               {depth === 0 && picked && <strong className="picked">♥ มื้อนี้กินเมนูนี้!</strong>}
               {depth === 0 && browsing && motion !== "idle" && (
                 <>
@@ -187,12 +208,21 @@ export default function Deck({ ids }: { ids: number[] }) {
           กองการ์ดหมดแล้ว
         </p>
       )}
-      <button className="shuffle" disabled={motion !== "idle"} onClick={finished ? restart : () => release("skip")}>
-        <svg viewBox="0 0 24 24" width="23" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3q3 0 5-4m4-6q2-2 4-2h4m-4-4 4 4-4 4"/>
-        </svg>
-        {finished ? "สับไพ่ใหม่" : picked ? "เลือกใหม่" : "สับไพ่"}
-      </button>
+      <div className="deck-tools">
+        <button type="button" className="undo" onClick={undo} disabled={motion !== "idle" || (!picked && !previous)}
+          aria-label="ย้อนกลับ" title={picked ? "ยกเลิกการเลือก" : "ย้อนกลับ"}>
+          <svg viewBox="0 0 28 28" width="25" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M10 4 3 11l7 6M4 11q20-4 20 7 0 5-6 6" />
+          </svg>
+        </button>
+        <button className="shuffle" disabled={motion !== "idle"} onClick={finished ? restart : () => release("skip")}>
+          <svg viewBox="0 0 24 24" width="23" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3q3 0 5-4m4-6q2-2 4-2h4m-4-4 4 4-4 4"/>
+          </svg>
+          {finished ? "สับไพ่ใหม่" : picked ? "เลือกใหม่" : "สับไพ่"}
+        </button>
+        {!empty && <FavoriteButton id={queue[0]} disabled={motion !== "idle"} />}
+      </div>
     </section>
   );
 }

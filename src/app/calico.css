@@ -1,0 +1,62 @@
+[data-skin="Calico"] {
+  --fur: #fff8e8;
+  --apron: #244765;
+  --edge: #292637;
+  --tint: #d9f2ea;
+}
+[data-skin="Calico"] .card { color: var(--edge); }
+.food.calico {
+  grid-template-rows: 69% 19% 12%;
+  text-align: center;
+}
+.calico-eyes, .calico-smile { transition: opacity .14s; }
+.calico-smile, .card:has(.picked) .calico-eyes { opacity: 0; }
+.card:has(.picked) .calico-smile { opacity: 1; }
+.calico-art, .calico-copy, .calico-label { position: relative; }
+.calico-art .dish {
+  width: 65%;
+  left: 17.5%;
+  top: 66.5%;
+}
+.calico-copy {
+  display: grid;
+  align-content: center;
+  gap: .8cqw;
+  color: var(--fur);
+  padding-inline: 5%;
+}
+.calico-copy h2 {
+  font: 700 7.6cqw/1.35 Mali, sans-serif;
+  letter-spacing: -.25cqw;
+}
+.calico-copy p {
+  white-space: pre-line;
+  font: 500 4.4cqw/1.5 Mali, sans-serif;
+}
+.calico-label {
+  display: grid;
+  grid-template-columns: 1fr 11cqw 1fr;
+  align-items: center;
+  justify-items: center;
+  padding: 0 10% 2%;
+  color: #ffda87;
+  font-size: 5.2cqw;
+}
+.calico-label .tag {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  gap: 1.8cqw;
+}
+.calico-label > svg { width: 9cqw; }
+[data-skin="Calico"] .stamp { top: 29%; }
+[data-skin="Calico"] .picked {
+  top: 55%;
+  right: 6%;
+  padding: 1% 4%;
+  font-size: 5cqw;
+  border: .8cqw solid var(--edge);
+  background: #ffda87;
+  color: var(--edge);
+}

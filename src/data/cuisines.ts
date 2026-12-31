@@ -6,252 +6,252 @@ import { vietnamese } from "./vietnamese";
 
 const thai = [
   {
-    image: "01_pad_kra_pao_pork_fried_egg.png",
+    image: "01_pad_kra_pao_pork_fried_egg.webp",
     name: "ข้าวกะเพราหมูสับไข่ดาว",
     detail: "หมูสับผัดพริกกระเทียมกับใบกะเพรา\nโปะไข่ดาวขอบกรอบบนข้าวร้อน ๆ",
   },
   {
-    image: "02_khao_man_gai.png",
+    image: "02_khao_man_gai.webp",
     name: "ข้าวมันไก่",
     detail: "ไก่ต้มเนื้อนุ่มบนข้าวมันหอมขิง\nกินกับน้ำจิ้มเต้าเจี้ยวและแตงกวา",
   },
   {
-    image: "03_khao_kha_mu.png",
+    image: "03_khao_kha_mu.webp",
     name: "ข้าวขาหมู",
     detail: "ขาหมูตุ๋นจนหนังนุ่ม เนื้อเปื่อย\nราดน้ำพะโล้ กินกับไข่และผักกาดดอง",
   },
   {
-    image: "04_khao_mu_daeng.png",
+    image: "04_khao_mu_daeng.webp",
     name: "ข้าวหมูแดง",
     detail: "หมูแดงย่างหั่นบางเรียงบนข้าวสวย\nราดซอสหวานเค็ม เคียงแตงกวาสด",
   },
   {
-    image: "05_khao_mu_krop.png",
+    image: "05_khao_mu_krop.webp",
     name: "ข้าวหมูกรอบ",
     detail: "หมูสามชั้นหนังกรอบฟู เนื้อในชุ่มฉ่ำ\nหั่นชิ้นหนา กินกับข้าวและแตงกวา",
   },
   {
-    image: "06_khao_phat_kung.png",
+    image: "06_khao_phat_kung.webp",
     name: "ข้าวผัดกุ้ง",
     detail: "ข้าวผัดไข่เม็ดร่วนกับกุ้งเนื้อเด้ง\nบีบมะนาวแล้วกินคู่กับแตงกวา",
   },
   {
-    image: "07_khao_khluk_kapi.png",
+    image: "07_khao_khluk_kapi.webp",
     name: "ข้าวคลุกกะปิ",
     detail: "ข้าวคลุกกะปิเคียงหมูหวานกับไข่ฝอย\nเติมมะม่วงซอย หอมแดง และกุ้งแห้ง",
   },
   {
-    image: "08_khao_khai_chiao_mu_sap.png",
+    image: "08_khao_khai_chiao_mu_sap.webp",
     name: "ข้าวไข่เจียวหมูสับ",
     detail: "ไข่เจียวหมูสับทอดจนขอบฟูกรอบ\nโปะข้าวสวยแล้วราดซอสพริก",
   },
   {
-    image: "09_khao_mu_krathiam.png",
+    image: "09_khao_mu_krathiam.webp",
     name: "ข้าวหมูกระเทียม",
     detail: "หมูทอดหอมกระเทียมพริกไทย\nโปะข้าวสวย โรยกระเทียมเจียวกรอบ",
   },
   {
-    image: "10_pad_thai_kung.png",
+    image: "10_pad_thai_kung.webp",
     name: "ผัดไทยกุ้งสด",
     detail: "เส้นจันท์ผัดซอสมะขามกับกุ้งสด\nคลุกถั่วลิสงคั่ว บีบมะนาวตัดหวาน",
   },
   {
-    image: "11_pad_see_ew.png",
+    image: "11_pad_see_ew.webp",
     name: "ผัดซีอิ๊วหมู",
     detail: "เส้นใหญ่ผัดซีอิ๊วดำจนหอมกระทะ\nใส่หมูนุ่ม ไข่ และคะน้าก้านกรอบ",
   },
   {
-    image: "12_rad_na.png",
+    image: "12_rad_na.webp",
     name: "ราดหน้าหมู",
     detail: "เส้นใหญ่กับหมูหมักและคะน้า\nราดน้ำข้นร้อน ๆ หอมเต้าเจี้ยว",
   },
   {
-    image: "13_pad_kee_mao.png",
+    image: "13_pad_kee_mao.webp",
     name: "ผัดขี้เมาทะเล",
     detail: "เส้นใหญ่ผัดพริกสดกับกุ้งและหมึก\nหอมใบกะเพรา เผ็ดซ่าพริกไทยอ่อน",
   },
   {
-    image: "14_boat_noodles.png",
+    image: "14_boat_noodles.webp",
     name: "ก๋วยเตี๋ยวเรือ",
     detail: "หมูชิ้นกับลูกชิ้นในน้ำซุปเข้มข้น\nโรยกระเทียมเจียวและแคบหมูกรอบ",
   },
   {
-    image: "15_yen_ta_fo.png",
+    image: "15_yen_ta_fo.webp",
     name: "เย็นตาโฟ",
     detail: "เส้นใหญ่ในน้ำซุปสีชมพูหอมเต้าหู้ยี้\nใส่ลูกชิ้นปลา หมึก และเกี๊ยวกรอบ",
   },
   {
-    image: "16_ba_mee_mu_daeng.png",
+    image: "16_ba_mee_mu_daeng.webp",
     name: "บะหมี่เกี๊ยวหมูแดง",
     detail: "บะหมี่ไข่เส้นนุ่มกับเกี๊ยวคำโต\nโปะหมูแดง กวางตุ้ง และกระเทียมเจียว",
   },
   {
-    image: "17_suki_nam.png",
+    image: "17_suki_nam.webp",
     name: "สุกี้น้ำทะเล",
     detail: "วุ้นเส้นต้มกับกุ้ง หมึก และผักกาดขาว\nตอกไข่ใส่น้ำซุป เติมน้ำจิ้มสุกี้",
   },
   {
-    image: "18_tom_yum_kung.png",
+    image: "18_tom_yum_kung.webp",
     name: "ต้มยำกุ้งน้ำข้น",
     detail: "กุ้งกับเห็ดในน้ำต้มยำหอมตะไคร้\nเติมพริกสด บีบมะนาวให้เปรี้ยวจี๊ด",
   },
   {
-    image: "19_tom_kha_gai.png",
+    image: "19_tom_kha_gai.webp",
     name: "ต้มข่าไก่",
     detail: "ไก่กับเห็ดในน้ำกะทิหอมข่าอ่อน\nรสเปรี้ยวเค็มตัดกับความมันของกะทิ",
   },
   {
-    image: "20_gaeng_jeud.png",
+    image: "20_gaeng_jeud.webp",
     name: "แกงจืดเต้าหู้หมูสับ",
     detail: "เต้าหู้ไข่เนื้อนุ่มกับหมูสับปั้นก้อน\nน้ำซุปใสหวานจากผักกาดขาวและแครอต",
   },
   {
-    image: "21_khai_phalo.png",
+    image: "21_khai_phalo.webp",
     name: "ไข่พะโล้",
     detail: "ไข่ต้มเคี่ยวกับหมูสามชั้นและเต้าหู้\nน้ำพะโล้รสหวานเค็มหอมโป๊ยกั๊ก",
   },
   {
-    image: "22_green_curry.png",
+    image: "22_green_curry.webp",
     name: "แกงเขียวหวานไก่",
     detail: "เนื้อไก่กับมะเขือเปราะในแกงกะทิ\nหอมพริกแกงเขียวหวานและใบโหระพา",
   },
   {
-    image: "23_panang_mu.png",
+    image: "23_panang_mu.webp",
     name: "พะแนงหมู",
     detail: "หมูนุ่มเคี่ยวกับกะทิและพริกแกงพะแนง\nราดหัวกะทิแล้วโรยใบมะกรูดซอย",
   },
   {
-    image: "24_massaman_gai.png",
+    image: "24_massaman_gai.webp",
     name: "มัสมั่นไก่",
     detail: "น่องไก่เคี่ยวในน้ำแกงหอมอบเชย\nใส่มันฝรั่งเนื้อนุ่มกับถั่วลิสงคั่ว",
   },
   {
-    image: "25_gaeng_som.png",
+    image: "25_gaeng_som.webp",
     name: "แกงส้มชะอมกุ้ง",
     detail: "ไข่ชะอมซับน้ำแกงส้มรสเปรี้ยวเผ็ด\nตักกินคู่กับกุ้งเนื้อเด้ง",
   },
   {
-    image: "26_som_tam_thai.png",
+    image: "26_som_tam_thai.webp",
     name: "ส้มตำไทย",
     detail: "มะละกอสับกรอบ ๆ ตำกับพริกสด\nเคล้ามะเขือเทศ ถั่วลิสง และมะนาว",
   },
   {
-    image: "27_larb_mu.png",
+    image: "27_larb_mu.webp",
     name: "ลาบหมู",
     detail: "หมูสับรวนคลุกพริกป่นกับข้าวคั่ว\nบีบมะนาว โรยหอมแดงและสะระแหน่",
   },
   {
-    image: "28_nam_tok_mu.png",
+    image: "28_nam_tok_mu.webp",
     name: "น้ำตกหมู",
     detail: "หมูย่างหั่นชิ้นคลุกพริกป่นกับมะนาว\nโรยข้าวคั่ว หอมแดง และสะระแหน่",
   },
   {
-    image: "29_yum_woon_sen.png",
+    image: "29_yum_woon_sen.webp",
     name: "ยำวุ้นเส้นกุ้งสด",
     detail: "วุ้นเส้นเหนียวนุ่มคลุกน้ำยำรสจัด\nใส่กุ้ง หอมแดง มะเขือเทศ และขึ้นฉ่าย",
   },
   {
-    image: "30_gai_yang.png",
+    image: "30_gai_yang.webp",
     name: "ไก่ย่าง",
     detail: "ไก่หมักย่างจนหนังเกรียม เนื้อฉ่ำ\nฉีกไก่ร้อน ๆ จิ้มน้ำจิ้มแจ่ว",
   },
   {
-    image: "31_mu_ping.png",
+    image: "31_mu_ping.webp",
     name: "ข้าวเหนียวหมูปิ้ง",
     detail: "หมูหมักเสียบไม้ปิ้งจนหอมควัน\nรสหวานเค็ม กินคู่กับข้าวเหนียวนุ่ม",
   },
   {
-    image: "32_kor_mu_yang.png",
+    image: "32_kor_mu_yang.webp",
     name: "คอหมูย่าง",
     detail: "คอหมูติดมันย่างจนขอบเกรียมหอม\nหั่นบาง ๆ จิ้มน้ำจิ้มแจ่วรสจัด",
   },
   {
-    image: "33_sai_krok_isan.png",
+    image: "33_sai_krok_isan.webp",
     name: "ไส้กรอกอีสาน",
     detail: "ไส้กรอกย่างหนังตึง รสเปรี้ยวนิด ๆ\nแกล้มขิงสด พริก และกะหล่ำปลี",
   },
   {
-    image: "34_khao_soi_gai.png",
+    image: "34_khao_soi_gai.webp",
     name: "ข้าวซอยไก่",
     detail: "บะหมี่กับน่องไก่ในน้ำแกงกะทิ\nโรยเส้นทอดกรอบ เคียงผักดองกับมะนาว",
   },
   {
-    image: "35_khanom_jeen_nam_ngiao.png",
+    image: "35_khanom_jeen_nam_ngiao.webp",
     name: "ขนมจีนน้ำเงี้ยว",
     detail: "ขนมจีนราดน้ำเงี้ยวใส่ซี่โครงหมู\nเติมมะเขือเทศ เลือดก้อน และถั่วงอก",
   },
   {
-    image: "36_sai_ua.png",
+    image: "36_sai_ua.webp",
     name: "ไส้อั่ว",
     detail: "ไส้กรอกหมูย่างแบบเหนือหอมพริกแกง\nเคี้ยวเจอตะไคร้กับใบมะกรูดซอย",
   },
   {
-    image: "37_nam_prik_ong.png",
+    image: "37_nam_prik_ong.webp",
     name: "น้ำพริกอ่อง",
     detail: "หมูสับผัดพริกแกงกับมะเขือเทศสุก\nกินคู่กับแคบหมูกรอบและผักสด",
   },
   {
-    image: "38_khua_kling.png",
+    image: "38_khua_kling.webp",
     name: "คั่วกลิ้งหมู",
     detail: "หมูสับคั่วกับพริกแกงใต้จนแห้งร่วน\nเผ็ดร้อน หอมขมิ้นและใบมะกรูดซอย",
   },
   {
-    image: "39_gaeng_tai_pla.png",
+    image: "39_gaeng_tai_pla.webp",
     name: "แกงไตปลา",
     detail: "น้ำแกงไตปลารสเข้มข้นเผ็ดจัด\nใส่เนื้อปลา หน่อไม้ ฟักทอง และมะเขือ",
   },
   {
-    image: "40_sataw_kung.png",
+    image: "40_sataw_kung.webp",
     name: "สะตอผัดกะปิกุ้งสด",
     detail: "สะตอเม็ดกรอบผัดกับกะปิและพริกสด\nรสเค็มเผ็ดตัดกับเนื้อกุ้งหวาน",
   },
   {
-    image: "41_khanom_jeen_nam_ya.png",
+    image: "41_khanom_jeen_nam_ya.webp",
     name: "ขนมจีนน้ำยา",
     detail: "ขนมจีนราดน้ำยาปลาหอมกระชาย\nกินกับไข่ต้ม ถั่วฝักยาว และแตงกวา",
   },
   {
-    image: "42_pla_kapong_nueng_manao.png",
+    image: "42_pla_kapong_nueng_manao.webp",
     name: "ปลากะพงนึ่งมะนาว",
     detail: "ปลากะพงนึ่งทั้งตัวจนเนื้อนุ่ม\nราดน้ำมะนาวรสจัดใส่พริกกับกระเทียม",
   },
   {
-    image: "43_pla_thot_nam_pla.png",
+    image: "43_pla_thot_nam_pla.webp",
     name: "ปลาทอดน้ำปลา",
     detail: "ปลาทอดทั้งตัวราดน้ำปลาเคี่ยว\nกินคู่กับยำมะม่วงเปรี้ยวกรอบ",
   },
   {
-    image: "44_mu_kratha.png",
+    image: "44_mu_kratha.webp",
     name: "หมูกระทะ",
     detail: "ย่างหมูบนเตาร้อน ๆ จนขอบเกรียม\nลวกกุ้งกับผักในน้ำซุปรอบกระทะ",
   },
   {
-    image: "45_pu_pad_pong_kari.png",
+    image: "45_pu_pad_pong_kari.webp",
     name: "ปูผัดผงกะหรี่",
     detail: "เนื้อปูผัดกับไข่ข้นหอมผงกะหรี่\nเติมขึ้นฉ่าย ต้นหอม และพริกชี้ฟ้า",
   },
   {
-    image: "46_kai_pad_med_mamuang.png",
+    image: "46_kai_pad_med_mamuang.webp",
     name: "ไก่ผัดเม็ดมะม่วง",
     detail: "ไก่ทอดผัดซอสหวานเค็มกับพริกแห้ง\nใส่เม็ดมะม่วงหิมพานต์คั่วกรอบ",
   },
   {
-    image: "47_pad_pak_bung.png",
+    image: "47_pad_pak_bung.webp",
     name: "ผัดผักบุ้งไฟแดง",
     detail: "ผักบุ้งผัดไฟแรงกับพริกและกระเทียม\nก้านกรอบ ใบเขียว หอมเต้าเจี้ยว",
   },
   {
-    image: "48_tod_mun_pla.png",
+    image: "48_tod_mun_pla.webp",
     name: "ทอดมันปลา",
     detail: "เนื้อปลาโขลกกับพริกแกงจนเหนียว\nทอดจนผิวกรอบ จิ้มน้ำจิ้มแตงกวา",
   },
   {
-    image: "49_mu_satay.png",
+    image: "49_mu_satay.webp",
     name: "หมูสะเต๊ะ",
     detail: "หมูหมักขมิ้นกับกะทิย่างจนหอม\nจิ้มซอสถั่วรสหวานมัน แกล้มอาจาด",
   },
   {
-    image: "50_hoi_thod.png",
+    image: "50_hoi_thod.webp",
     name: "หอยทอด",
     detail: "หอยแมลงภู่ทอดกับไข่จนแป้งกรอบ\nกินร้อน ๆ กับถั่วงอกและต้นหอมซอย",
   },
@@ -259,77 +259,77 @@ const thai = [
 
 const chinese = [
   {
-    image: "01_peking_duck.png",
+    image: "01_peking_duck.webp",
     name: "เป็ดปักกิ่ง",
     detail: "เป็ดย่างหนังกรอบหั่นชิ้นบาง\nกินกับแตงกวา ต้นหอม และซอสหวาน",
   },
   {
-    image: "02_dongpo_pork.png",
+    image: "02_dongpo_pork.webp",
     name: "หมูตงพอ",
     detail: "หมูสามชั้นชิ้นหนาตุ๋นซีอิ๊วจนนุ่ม\nหอมขิงและเหล้าจีน รสหวานเค็ม",
   },
   {
-    image: "03_kung_pao_chicken.png",
+    image: "03_kung_pao_chicken.webp",
     name: "ไก่ผัดกงเป่า",
     detail: "ไก่หั่นเต๋าผัดพริกแห้งกับถั่วลิสง\nเคลือบซอสเปรี้ยวหวานเผ็ดนิด ๆ",
   },
   {
-    image: "04_mapo_tofu.png",
+    image: "04_mapo_tofu.webp",
     name: "เต้าหู้หม่าโผ",
     detail: "เต้าหู้นุ่มคลุกซอสพริกถั่วหมักกับหมูสับ\nหอมพริกเสฉวน เผ็ดชาปลายลิ้น",
   },
   {
-    image: "05_mala_hotpot.png",
+    image: "05_mala_hotpot.webp",
     name: "หม้อไฟหม่าล่า",
     detail: "น้ำซุปพริกเสฉวนร้อน ๆ เผ็ดชา\nลวกเนื้อสไลซ์ เห็ด และรากบัว",
   },
   {
-    image: "06_steamed_fish_soy_sauce.png",
+    image: "06_steamed_fish_soy_sauce.webp",
     name: "ปลานึ่งซีอิ๊ว",
     detail: "ปลานึ่งเนื้อนุ่มราดซีอิ๊วรสกลมกล่อม\nโรยขิงซอยกับต้นหอมให้หอมสดชื่น",
   },
   {
-    image: "07_sichuan_eggplant.png",
+    image: "07_sichuan_eggplant.webp",
     name: "มะเขือม่วงผัดเสฉวน",
     detail: "มะเขือม่วงเนื้อนุ่มผัดพริกกระเทียม\nซอสเผ็ดอมเปรี้ยวซึมเข้าเนื้อทุกชิ้น",
   },
   {
-    image: "08_sweet_and_sour_pork.png",
+    image: "08_sweet_and_sour_pork.webp",
     name: "หมูผัดเปรี้ยวหวาน",
     detail: "หมูทอดกรอบผัดกับพริกหวาน\nและสับปะรดในซอสเปรี้ยวหวาน",
   },
   {
-    image: "09_yangzhou_fried_rice.png",
+    image: "09_yangzhou_fried_rice.webp",
     name: "ข้าวผัดหยางโจว",
     detail: "ข้าวผัดไข่เม็ดร่วนหอมกระทะ\nใส่กุ้ง หมูแดง และถั่วลันเตา",
   },
   {
-    image: "10_dan_dan_noodles.png",
+    image: "10_dan_dan_noodles.webp",
     name: "บะหมี่ตั้นตั้น",
     detail: "เส้นบะหมี่คลุกน้ำมันพริกหอมงา\nโรยหมูสับผัดและถั่วบดกรุบกรอบ",
   },
   {
-    image: "11_zhajiangmian.png",
+    image: "11_zhajiangmian.webp",
     name: "จ๋าเจี้ยงเมี่ยน",
     detail: "บะหมี่ราดหมูสับผัดซอสถั่วหมัก\nคลุกกับแตงกวาและแครอตซอย",
   },
   {
-    image: "12_xiaolongbao.png",
+    image: "12_xiaolongbao.webp",
     name: "เสี่ยวหลงเปา",
     detail: "แป้งบางจีบเป็นห่อเล็ก ๆ นึ่งร้อน ๆ\nข้างในมีไส้หมูสับและน้ำซุปฉ่ำ ๆ",
   },
   {
-    image: "13_guotie.png",
+    image: "13_guotie.webp",
     name: "เกี๊ยวซ่าจีน",
     detail: "เกี๊ยวไส้หมูทอดบนกระทะจนก้นกรอบ\nแป้งด้านบนนุ่มหนึบ จิ้มกับจิ๊กโฉ่ว",
   },
   {
-    image: "14_har_gow.png",
+    image: "14_har_gow.webp",
     name: "ฮะเก๋ากุ้ง",
     detail: "แป้งบางใสห่อกุ้งเนื้อเด้งเต็มคำ\nนึ่งร้อน ๆ ในเข่งไม้ไผ่",
   },
   {
-    image: "15_char_siu_bao.png",
+    image: "15_char_siu_bao.webp",
     name: "ซาลาเปาหมูแดง",
     detail: "แป้งนึ่งนุ่มฟูหอมกรุ่น\nสอดไส้หมูแดงหั่นเต๋ารสหวานเค็ม",
   },
@@ -337,77 +337,77 @@ const chinese = [
 
 const japanese = [
   {
-    image: "01_nigiri_sushi.png",
+    image: "01_nigiri_sushi.webp",
     name: "นิกิริซูชิ",
     detail: "ข้าวปั้นปรุงน้ำส้มสายชูคำเล็ก ๆ\nหน้าปลาแซลมอน ทูน่า กุ้ง และไข่หวาน",
   },
   {
-    image: "02_salmon_sashimi.png",
+    image: "02_salmon_sashimi.webp",
     name: "ซาชิมิแซลมอน",
     detail: "แซลมอนหั่นชิ้นหนา เนื้อนุ่มมัน\nจิ้มโชยุกับวาซาบิให้เผ็ดขึ้นจมูกนิด ๆ",
   },
   {
-    image: "03_onigiri.png",
+    image: "03_onigiri.webp",
     name: "โอนิกิริ",
     detail: "ข้าวญี่ปุ่นปั้นเป็นสามเหลี่ยม\nสอดไส้แซลมอน ห่อสาหร่ายโนริ",
   },
   {
-    image: "04_tempura.png",
+    image: "04_tempura.webp",
     name: "เทมปุระ",
     detail: "กุ้งและผักชุบแป้งบาง ๆ ทอดจนกรอบ\nจิ้มซอสเทนสึยุหอมปลาแห้ง",
   },
   {
-    image: "05_tonkotsu_ramen.png",
+    image: "05_tonkotsu_ramen.webp",
     name: "ทงคตสึราเมง",
     detail: "ราเมงในน้ำซุปกระดูกหมูข้นนวล\nโปะหมูชาชู ไข่ยางมะตูม และต้นหอม",
   },
   {
-    image: "06_kitsune_udon.png",
+    image: "06_kitsune_udon.webp",
     name: "คิตสึเนะอุด้ง",
     detail: "อุด้งเส้นหนานุ่มในน้ำซุปดาชิ\nโปะเต้าหู้ทอดชิ้นใหญ่ต้มซอสหวาน",
   },
   {
-    image: "07_yakisoba.png",
+    image: "07_yakisoba.webp",
     name: "ยากิโซบะ",
     detail: "เส้นผัดซอสรสหวานอมเปรี้ยว\nใส่หมู กะหล่ำปลี และขิงดอง",
   },
   {
-    image: "08_curry_rice.png",
+    image: "08_curry_rice.webp",
     name: "ข้าวแกงกะหรี่ญี่ปุ่น",
     detail: "แกงกะหรี่ข้นหอมเครื่องเทศราดข้าว\nเคี่ยวมันฝรั่งกับแครอตจนนุ่ม",
   },
   {
-    image: "09_gyudon.png",
+    image: "09_gyudon.webp",
     name: "กิวด้ง",
     detail: "ข้าวหน้าเนื้อสไลซ์บางกับหอมใหญ่\nเคี่ยวในซอสโชยุรสหวานเค็ม",
   },
   {
-    image: "10_tonkatsu.png",
+    image: "10_tonkatsu.webp",
     name: "ทงคัตสึ",
     detail: "หมูชุบเกล็ดขนมปังทอดสีทอง\nราดซอสเข้มข้น กินคู่กับกะหล่ำปลีซอย",
   },
   {
-    image: "11_omurice.png",
+    image: "11_omurice.webp",
     name: "ข้าวห่อไข่",
     detail: "ข้าวผัดซอสมะเขือเทศห่อไข่เนื้อนุ่ม\nราดซอสเพิ่มรสเปรี้ยวหวาน",
   },
   {
-    image: "12_unaju.png",
+    image: "12_unaju.webp",
     name: "ข้าวหน้าปลาไหล",
     detail: "ปลาไหลย่างทาซอสหวานเค็มจนหอม\nเรียงบนข้าวญี่ปุ่นในกล่องสี่เหลี่ยม",
   },
   {
-    image: "13_takoyaki.png",
+    image: "13_takoyaki.webp",
     name: "ทาโกะยากิ",
     detail: "แป้งย่างลูกกลมไส้หมึกยักษ์\nราดซอสกับมายองเนส โรยสาหร่าย",
   },
   {
-    image: "14_okonomiyaki.png",
+    image: "14_okonomiyaki.webp",
     name: "โอโคโนมิยากิ",
     detail: "แป้งผสมกะหล่ำปลีย่างบนกระทะร้อน\nราดซอส มายองเนส และโรยปลาแห้ง",
   },
   {
-    image: "15_karaage.png",
+    image: "15_karaage.webp",
     name: "ไก่คาราอาเกะ",
     detail: "ไก่หมักโชยุและขิงทอดกรอบเนื้อฉ่ำ\nบีบเลมอนก่อนกินให้หอมสดชื่น",
   },
@@ -415,77 +415,77 @@ const japanese = [
 
 const korean = [
   {
-    image: "01_bibimbap.png",
+    image: "01_bibimbap.webp",
     name: "บิบิมบับ",
     detail: "ข้าวยำเกาหลีหน้าผักหลากสี เนื้อ และไข่\nคลุกโคชูจังกับน้ำมันงาให้เข้ากัน",
   },
   {
-    image: "02_gimbap.png",
+    image: "02_gimbap.webp",
     name: "คิมบับ",
     detail: "ข้าวคลุกน้ำมันงาม้วนด้วยสาหร่าย\nสอดไส้ไข่ ผัก และหัวไชเท้าดอง",
   },
   {
-    image: "03_kimchi_fried_rice.png",
+    image: "03_kimchi_fried_rice.webp",
     name: "ข้าวผัดกิมจิ",
     detail: "ข้าวผัดกิมจิรสเปรี้ยวเผ็ด\nโปะไข่ดาว โรยงาและสาหร่าย",
   },
   {
-    image: "04_bulgogi.png",
+    image: "04_bulgogi.webp",
     name: "บูลโกกิ",
     detail: "เนื้อสไลซ์หมักซอสถั่วเหลืองและงา\nผัดกับหอมใหญ่จนหอมหวาน",
   },
   {
-    image: "05_tteokbokki.png",
+    image: "05_tteokbokki.webp",
     name: "ต๊อกบกกี",
     detail: "แป้งต๊อกเหนียวหนึบกับปลาแผ่น\nเคี่ยวในซอสโคชูจัง กินคู่กับไข่ต้ม",
   },
   {
-    image: "06_yangnyeom_chicken.png",
+    image: "06_yangnyeom_chicken.webp",
     name: "ไก่ทอดซอสเกาหลี",
     detail: "ไก่ทอดกรอบคลุกซอสเผ็ดหวาน\nโรยงาขาว กินกับหัวไชเท้าดอง",
   },
   {
-    image: "07_samgyeopsal.png",
+    image: "07_samgyeopsal.webp",
     name: "หมูสามชั้นย่างเกาหลี",
     detail: "หมูสามชั้นย่างจนขอบเกรียมหอม\nห่อผักสดกับกระเทียมและซัมจัง",
   },
   {
-    image: "08_japchae.png",
+    image: "08_japchae.webp",
     name: "จับแช",
     detail: "วุ้นเส้นมันเทศผัดเห็ดและผักซอย\nปรุงด้วยซีอิ๊วและน้ำมันงาหอม ๆ",
   },
   {
-    image: "09_kimchi_jjigae.png",
+    image: "09_kimchi_jjigae.webp",
     name: "ซุปกิมจิ",
     detail: "กิมจิเปรี้ยวเคี่ยวกับหมูสามชั้น\nใส่เต้าหู้และต้นหอม เสิร์ฟร้อน ๆ",
   },
   {
-    image: "10_samgyetang.png",
+    image: "10_samgyetang.webp",
     name: "ไก่ตุ๋นโสม",
     detail: "ไก่ทั้งตัวยัดไส้ข้าวเหนียว\nตุ๋นกับโสม กระเทียม และพุทราแดง",
   },
   {
-    image: "11_budae_jjigae.png",
+    image: "11_budae_jjigae.webp",
     name: "บูเดชิเก",
     detail: "หม้อไฟเกาหลีใส่ไส้กรอกกับแฮม\nต้มเส้นรามยอนในซุปเผ็ด โปะชีส",
   },
   {
-    image: "12_haemul_pajeon.png",
+    image: "12_haemul_pajeon.webp",
     name: "แพนเค้กทะเลเกาหลี",
     detail: "แป้งทอดต้นหอมใส่กุ้งและปลาหมึก\nขอบกรอบนอกนุ่มใน จิ้มซอสซีอิ๊ว",
   },
   {
-    image: "13_jjajangmyeon.png",
+    image: "13_jjajangmyeon.webp",
     name: "จาจังมยอน",
     detail: "บะหมี่เส้นหนาราดซอสถั่วดำ\nคลุกหมูและหอมใหญ่ เคียงแตงกวาซอย",
   },
   {
-    image: "14_mul_naengmyeon.png",
+    image: "14_mul_naengmyeon.webp",
     name: "บะหมี่เย็นเกาหลี",
     detail: "เส้นเหนียวนุ่มในน้ำซุปเย็นใส่น้ำแข็ง\nโปะเนื้อสไลซ์ แตงกวา และไข่ต้ม",
   },
   {
-    image: "15_cheese_corn_dog.png",
+    image: "15_cheese_corn_dog.webp",
     name: "คอร์นด็อกชีส",
     detail: "แป้งทอดกรอบหุ้มชีสยืดเป็นสาย\nราดซอสมะเขือเทศกับมัสตาร์ด",
   },
@@ -494,23 +494,23 @@ const korean = [
 type Cuisine = {
   name: string;
   tag: string;
-  folder?: string;
+  folder: string;
   cards: typeof thai;
 };
 
 // A cuisine unlocks when its first card is added.
 export const cuisines: Cuisine[] = [
-  { name: "ไทย", tag: "Thai", cards: thai },
-  { name: "จีน", tag: "Chinese", cards: chinese },
-  { name: "ญี่ปุ่น", tag: "Japanese", cards: japanese },
-  { name: "เกาหลี", tag: "Korean", cards: korean },
-  { name: "อิตาลี", tag: "Italian", cards: italian },
-  { name: "อินเดีย", tag: "Indian", cards: indian },
-  { name: "เวียดนาม", tag: "Vietnamese", cards: vietnamese },
-  { name: "เม็กซิโก", tag: "Mexican", folder: "Maxican_Food_Image", cards: mexican },
-  { name: "อเมริกัน", tag: "American", cards: american },
+  { name: "ไทย", tag: "Thai", folder: "Thailand", cards: thai },
+  { name: "จีน", tag: "Chinese", folder: "China", cards: chinese },
+  { name: "ญี่ปุ่น", tag: "Japanese", folder: "Japan", cards: japanese },
+  { name: "เกาหลี", tag: "Korean", folder: "South_Korea", cards: korean },
+  { name: "อิตาลี", tag: "Italian", folder: "Italy", cards: italian },
+  { name: "อินเดีย", tag: "Indian", folder: "India", cards: indian },
+  { name: "เวียดนาม", tag: "Vietnamese", folder: "Vietnam", cards: vietnamese },
+  { name: "เม็กซิโก", tag: "Mexican", folder: "Mexico", cards: mexican },
+  { name: "อเมริกัน", tag: "American", folder: "USA", cards: american },
 ];
 
 export const dishes = cuisines.flatMap(({ tag, folder, cards }) =>
-  cards.map(card => ({ ...card, tag, src: `/${folder ?? tag + "_Food_Image"}/${card.image}` }))
+  cards.map(card => ({ ...card, tag, src: `/Food/${folder}/${card.image}` }))
 );

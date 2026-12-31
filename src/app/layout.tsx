@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import "@fontsource/charm/thai-700.css";
 import "@fontsource/kalam/latin-700.css";
 import "@fontsource/mali/thai-500.css";
 import "@fontsource/mali/thai-700.css";
+import "@fontsource/trirong/thai-500.css";
 import Navbar from "@/components/Navbar";
+import { FavoritesProvider } from "@/components/Favorites";
 import BrushCursor from "@/components/BrushCursor";
 import "./globals.css";
 
@@ -25,8 +28,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             ))}
           </defs>
         </svg>
-        <Navbar />
-        {children}
+        <FavoritesProvider>
+          <Navbar />
+          {children}
+        </FavoritesProvider>
         <BrushCursor />
       </body>
     </html>
